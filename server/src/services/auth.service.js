@@ -1,6 +1,9 @@
 import bcrypt from "bcrypt";
 import prisma from "../config/prisma.js";
 
+/**
+ * Register a new user
+ */
 export const registerUser = async ({
   fullName,
   email,
@@ -27,6 +30,32 @@ export const registerUser = async ({
       phone: phone || null,
     },
   });
+
+  return user;
+};
+
+/**
+ * Login user
+ */
+export const loginUser = async ({ email, password }) => {
+  const user = await prisma.user.findUnique({
+    where: {
+      email: email.toLowerCase(),
+    },
+  });
+
+  if (!user) {
+    throw new Error("Invalid email or password.");
+  }
+
+  const passwordMatch = await bcrypt.compare(
+    password,
+    user.passwordHash
+  );
+
+  if (!passwordMatch) {
+    throw new Error("Invalid email or password.");
+  }
 
   return user;
 };
