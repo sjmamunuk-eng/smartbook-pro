@@ -8,6 +8,8 @@ import serviceRoutes from "./routes/service.routes.js";
 import slotRoutes from "./routes/slot.routes.js";
 import bookingRoutes from "./routes/booking.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
+import userRoutes from "./routes/user.routes.js";
+import reportRoutes from "./routes/report.routes.js";
 const app = express();
 
 /**
@@ -20,6 +22,11 @@ app.use(express.json());
 app.use("/api/slots", slotRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/users", userRoutes);
+app.use(
+  "/api/reports",
+  reportRoutes
+);
 /**
  * Health Check
  */

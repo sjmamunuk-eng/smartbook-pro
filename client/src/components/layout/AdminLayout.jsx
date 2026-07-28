@@ -20,12 +20,13 @@ import {
 } from "@mui/material";
 
 import {
+  Analytics,
   CalendarMonth,
-  Dashboard,
   EventAvailable,
   Logout,
   Menu as MenuIcon,
   MiscellaneousServices,
+  People,
   Person,
   ReceiptLong,
 } from "@mui/icons-material";
@@ -36,9 +37,14 @@ const drawerWidth = 250;
 
 const menuItems = [
   {
-    label: "Dashboard",
-    icon: <Dashboard />,
+    label: "KPI Dashboard",
+    icon: <Analytics />,
     path: "/admin",
+  },
+  {
+    label: "User Management",
+    icon: <People />,
+    path: "/admin/users",
   },
   {
     label: "Services",
@@ -72,7 +78,13 @@ function AdminLayout() {
   };
 
   const drawerContent = (
-    <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
+    <Box
+      sx={{
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <Toolbar sx={{ gap: 1.5 }}>
         <Box
           sx={{
@@ -89,8 +101,14 @@ function AdminLayout() {
         </Box>
 
         <Box>
-          <Typography fontWeight={700}>SmartBook Pro</Typography>
-          <Typography variant="caption" color="text.secondary">
+          <Typography fontWeight={700}>
+            SmartBook Pro
+          </Typography>
+
+          <Typography
+            variant="caption"
+            color="text.secondary"
+          >
             Admin Portal
           </Typography>
         </Box>
@@ -102,7 +120,8 @@ function AdminLayout() {
         {menuItems.map((item) => {
           const selected =
             item.path === "/admin"
-              ? location.pathname === "/admin"
+              ? location.pathname === "/admin" ||
+                location.pathname === "/admin/"
               : location.pathname.startsWith(item.path);
 
           return (
@@ -134,18 +153,32 @@ function AdminLayout() {
 
       <Box sx={{ p: 2 }}>
         <Typography variant="body2" fontWeight={600}>
-          {user?.fullName}
+          {user?.fullName || "Administrator"}
         </Typography>
 
-        <Typography variant="caption" color="text.secondary">
-          {user?.email}
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{
+            display: "block",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {user?.email || ""}
         </Typography>
       </Box>
     </Box>
   );
 
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+    <Box
+      sx={{
+        display: "flex",
+        minHeight: "100vh",
+        bgcolor: "#f5f7fb",
+      }}
+    >
       <AppBar
         position="fixed"
         elevation={0}
@@ -162,19 +195,30 @@ function AdminLayout() {
           <IconButton
             edge="start"
             onClick={() => setMobileOpen(true)}
-            sx={{ display: { md: "none" }, mr: 1 }}
+            sx={{
+              display: { md: "none" },
+              mr: 1,
+            }}
           >
             <MenuIcon />
           </IconButton>
 
-          <Typography variant="h6" fontWeight={700} sx={{ flexGrow: 1 }}>
+          <Typography
+            variant="h6"
+            fontWeight={700}
+            sx={{ flexGrow: 1 }}
+          >
             Administration
           </Typography>
 
           <Tooltip title="Account">
-            <IconButton onClick={(event) => setAnchorEl(event.currentTarget)}>
+            <IconButton
+              onClick={(event) =>
+                setAnchorEl(event.currentTarget)
+              }
+            >
               <Avatar sx={{ width: 36, height: 36 }}>
-                {user?.fullName?.charAt(0) || "A"}
+                {user?.fullName?.charAt(0)?.toUpperCase() || "A"}
               </Avatar>
             </IconButton>
           </Tooltip>
@@ -188,7 +232,8 @@ function AdminLayout() {
               <ListItemIcon>
                 <Person fontSize="small" />
               </ListItemIcon>
-              {user?.fullName}
+
+              {user?.fullName || "Administrator"}
             </MenuItem>
 
             <Divider />
@@ -197,6 +242,7 @@ function AdminLayout() {
               <ListItemIcon>
                 <Logout fontSize="small" />
               </ListItemIcon>
+
               Logout
             </MenuItem>
           </Menu>
@@ -243,16 +289,18 @@ function AdminLayout() {
       </Box>
 
       <Box
-        component="main"
-        sx={{
-          flexGrow: 1,
-          width: { md: `calc(100% - ${drawerWidth}px)` },
-          p: { xs: 2, sm: 3 },
-        }}
-      >
-        <Toolbar />
-        <Outlet />
-      </Box>
+  component="main"
+  sx={{
+    flexGrow: 1,
+    p: 4,
+    mt: 1,
+    backgroundColor: "#f8fafc",
+    minHeight: "80vh",
+  }}
+>
+  <Toolbar />
+  <Outlet />
+</Box>
     </Box>
   );
 }
